@@ -1,0 +1,193 @@
+/* Mobile first: este CSS é para o celular. As media queries no fim adaptam para telas maiores. */
+:root {
+    --marrom: #6f4e37;
+    --creme: #fff8ef;
+    --laranja: #e17055;
+    --texto: #2d3436;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background: var(--creme);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: 16px;
+}
+
+section {
+    padding: 40px 20px;
+}
+
+
+/* Topo com Flexbox: logo de um lado, botão do outro */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--marrom);
+}
+
+.botao {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: var(--marrom);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.botao-pequeno {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.botao-claro {
+    background: #fff;
+    color: var(--marrom);
+}
+
+/* Hero: no celular, uma coluna */
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    line-height: 1.15;
+    color: var(--marrom);
+    margin: 0 0 12px;
+}
+
+/* Benefícios: no celular, um embaixo do outro */
+.beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.beneficio {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.icone {
+    font-size: 2rem;
+}
+
+.beneficio h2 {
+    font-size: 1.2rem;
+    margin: 8px 0 4px;
+}
+
+/* Cardápio com Grid: 2 colunas já no celular */
+.cardapio h2 {
+    color: var(--marrom);
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.item {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    border-bottom: 4px solid var(--laranja);
+}
+
+.item h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.preco {
+    margin: 6px 0 0;
+    font-weight: 700;
+    color: var(--laranja);
+}
+
+.depoimento blockquote {
+    margin: 0;
+    padding: 24px;
+    background: #fff;
+    border-left: 6px solid var(--laranja);
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.chamada {
+    text-align: center;
+    background: var(--marrom);
+    color: #fff;
+}
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+
+/* Tablet: a partir de 768px */
+@media (min-width: 768px) {
+    .beneficios {
+        flex-direction: row;
+    }
+
+    /* benefícios lado a lado */
+    .beneficio {
+        flex: 1;
+    }
+
+    /* com a mesma largura */
+    .grade {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* cardápio em 3 colunas */
+}
+
+/* Computador: a partir de 1024px */
+@media (min-width: 1024px) {
+
+    section,
+    .topo {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* conteúdo centralizado */
+    .hero {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    /* texto e foto lado a lado */
+    .hero-texto,
+    .hero img {
+        flex: 1;
+    }
+
+    /* metade para cada um */
+}
