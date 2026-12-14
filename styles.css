@@ -69,6 +69,16 @@ section {
     gap: 24px;
 }
 
+/* Foto responsiva, sem ultrapassar o espaço disponível */
+.hero img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    align-self: center;
+}
+
 .hero h1 {
     font-size: clamp(1.8rem, 6vw, 3rem);
     line-height: 1.15;
@@ -184,9 +194,15 @@ section {
     }
 
     /* texto e foto lado a lado */
-    .hero-texto,
+    .hero-texto {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
     .hero img {
-        flex: 1;
+        flex: 0 0 calc((100% - 24px) / 2);
+        width: calc((100% - 24px) / 2);
+        min-width: 0;
     }
 
     /* metade para cada um */
